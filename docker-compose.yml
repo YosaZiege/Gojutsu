@@ -1,0 +1,19 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: gojutsu-postgres
+    environment:
+      POSTGRES_USER: gojutsu
+      POSTGRES_PASSWORD: gojutsu_pass
+      POSTGRES_DB: gojutsu_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - gojutsu_pgdata:/var/lib/postgresql/data
+    restart: unless-stopped
+
+volumes:
+  gojutsu_pgdata:
+
